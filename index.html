@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>October Fun Games - Жовтневі ігри для дошкільнят</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Заставка з падаючим листям -->
+    <div class="falling-leaves">
+        <div class="leaf" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="leaf" style="left: 30%; animation-delay: 1s;"></div>
+        <div class="leaf" style="left: 50%; animation-delay: 2s;"></div>
+        <div class="leaf" style="left: 70%; animation-delay: 3s;"></div>
+        <div class="leaf" style="left: 90%; animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Головний контейнер -->
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-pumpkin"></i>
+                <h1>October Fun Games</h1>
+                <span class="subtitle">Жовтневі ігри для дошкільнят</span>
+            </div>
+            <div class="header-controls">
+                <button class="sound-btn" id="soundToggle">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="help-btn" id="helpBtn">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Меню навігації -->
+        <nav class="game-nav">
+            <div class="nav-item active" data-filter="all">Усі ігри</div>
+            <div class="nav-item" data-filter="easy">Прості</div>
+            <div class="nav-item" data-filter="medium">Середні</div>
+            <div class="nav-item" data-filter="hard">Складні</div>
+        </nav>
+
+        <!-- Сітка ігор -->
+        <main class="games-grid">
+            <!-- Гра 1 -->
+            <div class="game-card" data-game="1" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-shapes"></i>
+                </div>
+                <h3>Shape Monsters</h3>
+                <p>Розташуй монстра-фігуру у правильну будівлю</p>
+                <span class="age-badge">3+</span>
+                <button class="play-btn" onclick="loadGame(1)">Грати</button>
+            </div>
+
+            <!-- Гра 2 -->
+            <div class="game-card" data-game="2" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-ghost"></i>
+                </div>
+                <h3>Halloween Dress-Up</h3>
+                <p>Одягни персонажа до свята</p>
+                <span class="age-badge">3+</span>
+                <button class="play-btn" onclick="loadGame(2)">Грати</button>
+            </div>
+
+            <!-- Гра 3 -->
+            <div class="game-card" data-game="3" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Falling Leaves</h3>
+                <p>Збери опалі листя за кольором</p>
+                <span class="age-badge">2+</span>
+                <button class="play-btn" onclick="loadGame(3)">Грати</button>
+            </div>
+
+            <!-- Гра 4 -->
+            <div class="game-card" data-game="4" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h3>Match the Shadows</h3>
+                <p>Знайди тіні за співпадінням</p>
+                <span class="age-badge">3+</span>
+                <button class="play-btn" onclick="loadGame(4)">Грати</button>
+            </div>
+
+            <!-- Гра 5 -->
+            <div class="game-card" data-game="5" data-difficulty="medium">
+                <div class="game-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h3>Kids in Leaf Pile</h3>
+                <p>Збери пазл з дітьми в листі</p>
+                <span class="age-badge">4+</span>
+                <button class="play-btn" onclick="loadGame(5)">Грати</button>
+            </div>
+
+            <!-- Гра 6 -->
+            <div class="game-card" data-game="6" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Cute Pumpkin</h3>
+                <p>Розфарбуй милого гарбуза</p>
+                <span class="age-badge">2+</span>
+                <button class="play-btn" onclick="loadGame(6)">Грати</button>
+            </div>
+
+            <!-- Гра 7 -->
+            <div class="game-card" data-game="7" data-difficulty="medium">
+                <div class="game-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Rake the Leaves!</h3>
+                <p>Збери листя граблями</p>
+                <span class="age-badge">4+</span>
+                <button class="play-btn" onclick="loadGame(7)">Грати</button>
+            </div>
+
+            <!-- Гра 8 -->
+            <div class="game-card" data-game="8" data-difficulty="medium">
+                <div class="game-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Match the Building</h3>
+                <p>Знайди пари будівля-предмет</p>
+                <span class="age-badge">4+</span>
+                <button class="play-btn" onclick="loadGame(8)">Грати</button>
+            </div>
+
+            <!-- Гра 9 -->
+            <div class="game-card" data-game="9" data-difficulty="medium">
+                <div class="game-icon">
+                    <i class="fas fa-umbrella"></i>
+                </div>
+                <h3>Weather Helper</h3>
+                <p>Допоможи підготуватися до погоди</p>
+                <span class="age-badge">4+</span>
+                <button class="play-btn" onclick="loadGame(9)">Грати</button>
+            </div>
+
+            <!-- Гра 10 -->
+            <div class="game-card" data-game="10" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3>Pumpkin Patch Counter</h3>
+                <p>Порахуй гарбузи на полі</p>
+                <span class="age-badge">3+</span>
+                <button class="play-btn" onclick="loadGame(10)">Грати</button>
+            </div>
+
+            <!-- Гра 11 -->
+            <div class="game-card" data-game="11" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-ghost"></i>
+                </div>
+                <h3>Ghost Color Sort</h3>
+                <p>Відведи привида до будинку його кольору</p>
+                <span class="age-badge">3+</span>
+                <button class="play-btn" onclick="loadGame(11)">Грати</button>
+            </div>
+
+            <!-- Гра 12 -->
+            <div class="game-card" data-game="12" data-difficulty="hard">
+                <div class="game-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Catch Ghost</h3>
+                <p>Спіймай привида</p>
+                <span class="age-badge">5+</span>
+                <button class="play-btn" onclick="loadGame(12)">Грати</button>
+            </div>
+
+            <!-- Гра 13 -->
+            <div class="game-card" data-game="13" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-drum"></i>
+                </div>
+                <h3>Leaf Orchestra</h3>
+                <p>Створи музику з листя</p>
+                <span class="age-badge">3+</span>
+                <button class="play-btn" onclick="loadGame(13)">Грати</button>
+            </div>
+
+            <!-- Гра 14 -->
+            <div class="game-card" data-game="14" data-difficulty="medium">
+                <div class="game-icon">
+                    <i class="fas fa-suitcase"></i>
+                </div>
+                <h3>Pack for Autumn Walk</h3>
+                <p>Збери рюкзак для прогулянки</p>
+                <span class="age-badge">4+</span>
+                <button class="play-btn" onclick="loadGame(14)">Грати</button>
+            </div>
+
+            <!-- Гра 15 -->
+            <div class="game-card" data-game="15" data-difficulty="easy">
+                <div class="game-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h3>Museum of Colors</h3>
+                <p>Розмісти предмети за кольорами</p>
+                <span class="age-badge">3+</span>
+                <button class="play-btn" onclick="loadGame(15)">Грати</button>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="progress-info">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span id="progressText">0/15 ігор завершено</span>
+            </div>
+            <div class="footer-links">
+                <button class="parent-btn" id="parentBtn">
+                    <i class="fas fa-lock"></i> Для батьків
+                </button>
+                <div class="copyright">
+                    © 2026 October Fun Games | Для дітей 2-6 років
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальне вікно для батьків -->
+    <div class="modal" id="parentModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-lock"></i> Секція для батьків</h2>
+            <div class="password-section">
+                <input type="password" id="parentPassword" placeholder="Введіть пароль" class="password-input">
+                <button id="submitPassword" class="password-btn">Увійти</button>
+                <p class="hint">Пароль: autumn2024</p>
+            </div>
+            <div class="parent-dashboard" id="parentDashboard" style="display: none;">
+                <h3>Статистика гри</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Загальний час</h4>
+                        <p id="totalTime">0 хв</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Пройдено ігор</h4>
+                        <p id="completedGames">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Улюблена гра</h4>
+                        <p id="favoriteGame">-</p>
+                    </div>
+                </div>
+                <div class="settings">
+                    <h3>Налаштування</h3>
+                    <label>
+                        <input type="checkbox" id="soundSetting" checked> Звуки в іграх
+                    </label>
+                    <label>
+                        <input type="checkbox" id="musicSetting" checked> Фонова музика
+                    </label>
+                    <label>
+                        Максимальний час гри:
+                        <select id="timeLimit">
+                            <option value="30">30 хв</option>
+                            <option value="60">60 хв</option>
+                            <option value="0">Без обмежень</option>
+                        </select>
+                    </label>
+                    <button class="save-btn" id="saveSettings">Зберегти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Допоміжне меню -->
+    <div class="help-modal" id="helpModal">
+        <div class="help-content">
+            <div class="helper-character">
+                <div class="leaf-helper"></div>
+                <p>Привіт! Я Листочок-помічник!</p>
+            </div>
+            <span class="close-help">&times;</span>
+            <h3><i class="fas fa-leaf"></i> Як грати?</h3>
+            <ul>
+                <li>🎮 Оберіть гру зі списку</li>
+                <li>👆 Клацайте або перетягуйте предмети</li>
+                <li>🔊 Увімкніть звук для кращого досвіду</li>
+                <li>🏆 Збирайте зірки за успіхи</li>
+                <li>⏰ Грайте не більше 30 хв на день</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Контейнер для ігор -->
+    <div id="gameContainer"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/games/shape-monsters.js"></script>
+    <script src="js/games/dress-up.js"></script>
+    <script src="js/games/falling-leaves.js"></script>
+    <script src="js/games/shadows.js"></script>
+    <script src="js/games/puzzle.js"></script>
+    <script src="js/games/coloring.js"></script>
+    <script src="js/games/rake-leaves.js"></script>
+    <script src="js/games/memory.js"></script>
+    <script src="js/games/weather.js"></script>
+    <script src="js/games/counting.js"></script>
+    <script src="js/games/ghost-sort.js"></script>
+    <script src="js/games/catch-ghost.js"></script>
+    <script src="js/games/orchestra.js"></script>
+    <script src="js/games/packing.js"></script>
+    <script src="js/games/museum.js"></script>
+</body>
+</html>
